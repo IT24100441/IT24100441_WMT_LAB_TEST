@@ -1,13 +1,23 @@
 import { useState } from "react";
 
 function ItemForm({ initialValues, onSubmit, submitText }) {
+  const formatDate = (date) => {
+    if (!date) return "";
+    const d = new Date(date);
+    return d.toISOString().split('T')[0];
+  };
+
   const [formData, setFormData] = useState(
-    initialValues || {
+    initialValues ? {
+      ...initialValues,
+      manufactureDate: formatDate(initialValues.manufactureDate),
+    } : {
       name: "",
       category: "",
       price: "",
       description: "",
       imageUrl: "",
+      manufactureDate: "",
     }
   );
 
@@ -54,6 +64,15 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
 
       <label>Image URL</label>
       <input name="imageUrl" value={formData.imageUrl} onChange={handleChange} />
+
+      <label>Manufacture Date</label>
+      <input
+        type="date"
+        name="manufactureDate"
+        value={formData.manufactureDate}
+        onChange={handleChange}
+        required
+      />
 
       <button className="btn primary" type="submit">{submitText}</button>
     </form>
